@@ -143,7 +143,7 @@ Streamlit se conserva en `streamlit_app/app.py`. Instalando las dependencias his
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-Las 22 pruebas de MLE III se conservan. Las pruebas de API cubren paridad de los 200 ejemplos ilustrativos, contrato/Swagger, ratio con saldo cero, errores, métricas y ausencia/corrupción del modelo. La muestra no representa la distribución poblacional y no se usa para estimar desempeño.
+Las 22 pruebas de MLE III se conservan. Las siete pruebas de API cubren paridad de los 200 ejemplos ilustrativos, referencia de scores del entorno original, contrato/Swagger, ratio con saldo cero, errores, métricas y ausencia/corrupción del modelo. La muestra no representa la distribución poblacional y no se usa para estimar desempeño.
 
 `ci.yml` ejecuta pruebas, construye contenedores reales, valida Prometheus, genera tráfico y comprueba cada consulta del dashboard. Sus evidencias se guardan como artefactos de GitHub Actions. `deploy.yml` publica solo desde main, usa GitHub Secrets y comprueba que Render sirva el mismo commit. No crea releases ni mueve tags.
 

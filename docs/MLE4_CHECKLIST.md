@@ -32,3 +32,9 @@ El tag 1.0.0, main y development partían de `a0545af40c879833b6dc29953ef0da43a7
 - [Modelo y evaluación](https://dagshub.com/jorgesialer/Proyecto-mle-riesgo.mlflow/#/experiments/3/runs/5cc382370d9f41eda4e300af13eb1ba1)
 - [Interpretación](https://dagshub.com/jorgesialer/Proyecto-mle-riesgo.mlflow/#/experiments/3/runs/095cbbaffc5f41c9909c437b98808c33)
 - [Monitoreo](https://dagshub.com/jorgesialer/Proyecto-mle-riesgo.mlflow/#/experiments/3/runs/8718daf1d9734bd68975ea8df3800641)
+
+## Verificación local MLE IV
+
+Se ejecutaron **29 pruebas** en un entorno nuevo de Python 3.12.14: 22 históricas y 7 de serving. Las siete incluyen una referencia de scores generada en el entorno original para detectar cambios entre plataformas. Se completaron 200 solicitudes HTTP reales a Uvicorn: dos alertas de fraude y 198 decisiones normales; este conteo corresponde a la muestra ilustrativa, no a desempeño poblacional. Evidencia: [local-validation.json](../evidencias/mle4/local-validation.json), con el commit de código probado y el hash del modelo.
+
+La CI habilita acceso anónimo Viewer de Grafana solo en el runner temporal para capturar el dashboard real. Compose lo mantiene desactivado por defecto para ejecución local. Las capturas se conservan junto con las consultas verificadas en los artefactos de Actions.

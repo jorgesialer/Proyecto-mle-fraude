@@ -17,7 +17,7 @@ jobs:
     timeout-minutes: 25
     environment: production
     env:
-      DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
+      DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME || 'jorgesialer05' }}
       DEPLOY_URL: ${{ vars.RENDER_SERVICE_URL }}
       SOURCE_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
     steps:

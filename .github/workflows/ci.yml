@@ -32,6 +32,7 @@ jobs:
     env:
       GIT_SHA: ${{ github.sha }}
       APP_VERSION: 2.0.0-dev
+      GRAFANA_ANONYMOUS_ENABLED: "true"
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Generate ephemeral Grafana password
@@ -47,6 +48,9 @@ jobs:
         run: python scripts/smoke_api.py --requests 200 --delay 0.1 --git-sha "$GIT_SHA" --output evidence/api.json
       - name: Verify Prometheus queries and Grafana provisioning
         run: python scripts/check_monitoring.py --output evidence/monitoring.json
+      - name: Capture actual Grafana dashboard
+        run: |
+          google-chrome --headless --no-sandbox --disable-gpu --hide-scrollbars --window-size=1440,1800 --virtual-time-budget=15000 --screenshot=evidence/grafana.png 'http://127.0.0.1:3000/d/fraud-api/fraude-paysim-api?kiosk'
       - name: Preserve actual execution evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

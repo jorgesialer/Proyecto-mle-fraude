@@ -1,0 +1,32 @@
+{
+  "timestamp_utc": "2026-12-12T20:29:10.449311+00:00",
+  "tested_source_commit": "5a11224edf3db6f6bcb1cfad502049d0b8a47f40",
+  "python": "3.12.14",
+  "tests": {
+    "run": 29,
+    "failures": 0,
+    "errors": 0,
+    "successful": true,
+    "elapsed_seconds": 7.158614400017541
+  },
+  "http": {
+    "url": "http://127.0.0.1:18000",
+    "health": {
+      "status": "ok",
+      "model_name": "fraud-paysim-posttransaction",
+      "model_version": "1",
+      "model_sha256": "a49273367981c61c25a9f488df85510072bd6bbf787e929b3dcc2255dbe0e3d8",
+      "threshold": 0.9741922616958618,
+      "app_version": "2.0.0-dev",
+      "git_sha": "5a11224edf3db6f6bcb1cfad502049d0b8a47f40"
+    },
+    "requests": 200,
+    "classifications": {
+      "fraud": 2,
+      "non_fraud": 198
+    },
+    "elapsed_seconds": 5.045823199965525,
+    "invalid_input_status": 422,
+    "verified": true
+  }
+}
