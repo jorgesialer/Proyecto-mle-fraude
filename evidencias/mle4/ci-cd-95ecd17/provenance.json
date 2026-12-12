@@ -1,0 +1,46 @@
+{
+  "workflow_run_id": 49035961008,
+  "workflow_url": "https://github.com/jorgesialer/Proyecto-mle-fraude/actions/runs/49035961008",
+  "source_commit": "95ecd1733ae4fbdaf7c8edd451d8d1e9d8b6ee8c",
+  "jobs": {
+    "tests": "success",
+    "integration": "success",
+    "publish-preview": "success"
+  },
+  "unit_tests": 29,
+  "integration_http_predictions": 200,
+  "public_http_predictions": 40,
+  "prometheus_queries_verified": 8,
+  "grafana_datasource": "OK",
+  "image": {
+    "verified_at_utc": "2026-12-12T22:47:48.622580+00:00",
+    "repository": "jorgesialer05/proyecto-mle-fraude",
+    "tag": "sha-95ecd1733ae4fbdaf7c8edd451d8d1e9d8b6ee8c",
+    "digest": "sha256:fc2d451c913f12f18b31c88503002af3f9693f8bbd43345a71972cbddfd0dd59",
+    "immutable_reference": "jorgesialer05/proyecto-mle-fraude@sha256:fc2d451c913f12f18b31c88503002af3f9693f8bbd43345a71972cbddfd0dd59",
+    "source_commit": "95ecd1733ae4fbdaf7c8edd451d8d1e9d8b6ee8c",
+    "oci_revision_verified": true,
+    "hub_url": "https://hub.docker.com/r/jorgesialer05/proyecto-mle-fraude",
+    "verification": "anonymous registry pull metadata and image config; no local Docker daemon"
+  },
+  "render": {
+    "service_id": "srv-dcesmot6e07s73amqfl0",
+    "deploy_id": "dep-dcestk0m7kps73cdf9h0",
+    "deploy_status": "live",
+    "trigger": "deploy_hook",
+    "plan": "free",
+    "health_check_path": "/health"
+  },
+  "streamlit": {
+    "initial_and_period_filter_verified": true,
+    "metrics": 4
+  },
+  "render_blueprint": {
+    "json_schema_valid": true,
+    "schema_url": "https://render.com/schema/render.yaml.json",
+    "applied_as_blueprint": false,
+    "actual_service_created_via": "Render MCP"
+  },
+  "release_1_0_0_commit": "a0545af40c879833b6dc29953ef0da43a749e35a",
+  "new_release_published": false
+}

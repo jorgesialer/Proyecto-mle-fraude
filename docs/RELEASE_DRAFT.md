@@ -18,10 +18,10 @@ Servir el modelo original de fraude PaySim con FastAPI, contrato validado, traza
 ## Condiciones previas a publicar
 
 - [ ] Confirmar numeración con el profesor.
-- [ ] CI de la PR aprobada y evidencias revisadas.
-- [ ] Docker Hub publicado con digest y commit comprobados.
-- [ ] URL Render, Swagger y health verificados con el modelo correcto.
-- [ ] Evidencias de Prometheus y Grafana disponibles.
+- [x] CI/CD de la rama aprobada y evidencias revisadas (run 49035961008).
+- [x] Docker Hub publicado con digest y commit comprobados.
+- [x] URL Render, Swagger y health verificados con el modelo correcto.
+- [x] Evidencias de Prometheus y Grafana disponibles.
 - [ ] PR revisada y fusionada; seleccionar el commit definitivo de entrega.
 
 No publicar la release automáticamente. No alterar métricas de octubre ni declarar un despliegue antes de verificarlo.

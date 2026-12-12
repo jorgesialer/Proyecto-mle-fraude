@@ -490,3 +490,14 @@ La primera validación pública completó 40 predicciones y comprobó el commit 
 ![Grafana conectado al Prometheus de la integración real](evidencias/mle4/ci-integration-8e61a24/grafana.png)
 
 [Run de CI verificado](https://github.com/jorgesialer/Proyecto-mle-fraude/actions/runs/49035493658) y [consultas observadas](evidencias/mle4/ci-integration-8e61a24/monitoring.json). La captura corresponde al runner temporal y al tráfico de prueba indicado, no a monitoreo continuo de Render. El dashboard actual muestra el total acumulado de errores; la primera captura conserva el panel de tasa que existía en ese commit.
+
+
+### Publicación y despliegue automatizados comprobados
+
+La [ejecución completa 49035961008](https://github.com/jorgesialer/Proyecto-mle-fraude/actions/runs/49035961008) aprobó pruebas, integración, publicación de la imagen y despliegue por hook. [Docker Hub](https://hub.docker.com/r/jorgesialer05/proyecto-mle-fraude) contiene la etiqueta `sha-95ecd1733ae4fbdaf7c8edd451d8d1e9d8b6ee8c`, con digest `sha256:fc2d451c913f12f18b31c88503002af3f9693f8bbd43345a71972cbddfd0dd59`.
+
+La [verificación pública](evidencias/mle4/ci-cd-95ecd17/deployment/deployed-api.json) comprobó 40 predicciones, Swagger, health, modelo, umbral y commit. La [procedencia completa](evidencias/mle4/ci-cd-95ecd17/provenance.json) registra las comprobaciones y distingue el build de Docker Hub de la reconstrucción de Render.
+
+![Dashboard de Grafana verificado en la integración final](evidencias/mle4/ci-cd-95ecd17/integration/grafana.png)
+
+Esta captura proviene de contenedores reales en CI, con 200 predicciones y un rechazo 422 intencional. La disponibilidad mostrada describe el corto intervalo observado, no un SLA. La release permanece sin publicar y la PR requiere revisión; ver [checklist final](docs/MLE4_CHECKLIST.md).
