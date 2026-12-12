@@ -1,0 +1,32 @@
+{
+  "model_file": "model.pkl",
+  "sha256": "a49273367981c61c25a9f488df85510072bd6bbf787e929b3dcc2255dbe0e3d8",
+  "bytes": 111111,
+  "registered_name": "fraud-paysim-posttransaction",
+  "registered_version": "1",
+  "registry_stage_checked": "Production",
+  "registry_status_checked": "READY",
+  "source_uri": "runs:/5cc382370d9f41eda4e300af13eb1ba1/model",
+  "threshold": 0.9741922616958618,
+  "serialization": "cloudpickle",
+  "runtime_python": "3.12.14",
+  "verified_package_versions": {
+    "numpy": "2.3.5",
+    "pandas": "3.0.1",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "mlflow": "3.17.1",
+    "joblib": "1.6.0",
+    "evidently": "0.7.23",
+    "river": "0.26.1"
+  },
+  "source_git_commit": "a0545af40c879833b6dc29953ef0da43a749e35a",
+  "required_custom_modules": [
+    "src.fraud.decision",
+    "src.fraud.modeling",
+    "src.fraud.boosting"
+  ],
+  "post_transaction": true,
+  "scores_calibrated": false,
+  "standalone_without_source_modules": false
+}
