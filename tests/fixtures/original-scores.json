@@ -1,6 +1,6 @@
 {
   "source": "original October environment, Python 3.12 / XGBoost 3.4.1",
-  "sample_sha256": "fb1f0cf9be09860d4e28ccf627679396f480ad8d35867afcf5c906beeb0138b0",
+  "sample_sha256": "064011b4f1f00263f2750f3def035ddcff28c014ccaca9a7cc274e9f725506ce",
   "scores": [
     9.623190271668136e-05,
     9.030407090904191e-05,
@@ -404,5 +404,6 @@
     0,
     0,
     0
-  ]
+  ],
+  "sample_hash_normalization": "CRLF to LF; numeric data and golden scores unchanged"
 }
