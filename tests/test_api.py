@@ -1,5 +1,6 @@
 """Paridad real, contrato público, errores y trazabilidad del serving."""
 import json
+import hashlib
 from pathlib import Path
 import tempfile
 import unittest
@@ -36,6 +37,12 @@ class ApiTests(unittest.TestCase):
             self.assertEqual(data['is_fraud'],bool(classifications[i]))
             self.assertEqual(data['threshold'],0.9741922616958618)
             self.assertFalse(data['score_calibrated'])
+
+    def test_original_environment_golden_scores_and_decisions(self):
+        golden=json.loads((ROOT/'tests/fixtures/original-scores.json').read_text())
+        self.assertEqual(hashlib.sha256((ROOT/'data/sample_illustrative.csv').read_bytes()).hexdigest(),golden['sample_sha256'])
+        np.testing.assert_allclose(self.model.predict_proba(engineer_features(self.raw))[:,1],golden['scores'],rtol=1e-7,atol=1e-9)
+        np.testing.assert_array_equal(self.model.predict(engineer_features(self.raw)),golden['predicted'])
 
     def test_health_and_swagger_show_real_model_identity(self):
         health=self.client.get('/health').json()
