@@ -483,3 +483,10 @@ Primera versión Docker desplegada y verificada: https://proyecto-mle-fraude.onr
 - [PR de MLE IV](https://github.com/jorgesialer/Proyecto-mle-fraude/pull/4)
 
 La primera validación pública completó 40 predicciones y comprobó el commit `eb71d65`, el hash original y el umbral. [Evidencia](evidencias/mle4/render-first-validation.json). La versión activa puede avanzar con commits posteriores de la rama de trabajo; consultar `/health.git_sha`. Render usa plan Free y health check HTTP `/health`.
+
+
+### Evidencia de integración MLE IV
+
+![Grafana conectado al Prometheus de la integración real](evidencias/mle4/ci-integration-8e61a24/grafana.png)
+
+[Run de CI verificado](https://github.com/jorgesialer/Proyecto-mle-fraude/actions/runs/49035493658) y [consultas observadas](evidencias/mle4/ci-integration-8e61a24/monitoring.json). La captura corresponde al runner temporal y al tráfico de prueba indicado, no a monitoreo continuo de Render. El dashboard actual muestra el total acumulado de errores; la primera captura conserva el panel de tasa que existía en ese commit.

@@ -118,7 +118,7 @@
     {
       "id": 4,
       "type": "timeseries",
-      "title": "Errores HTTP / segundo",
+      "title": "Errores HTTP acumulados",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -132,13 +132,13 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "sum by (status) (rate(fraud_api_errors_total[1m]))",
+          "expr": "sum by (status) (fraud_api_errors_total)",
           "legendFormat": "{{classification}}{{status}}"
         }
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "reqps",
+          "unit": "short",
           "min": 0
         },
         "overrides": []

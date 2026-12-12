@@ -50,7 +50,7 @@ jobs:
         run: python scripts/check_monitoring.py --output evidence/monitoring.json
       - name: Capture actual Grafana dashboard
         run: |
-          google-chrome --headless --no-sandbox --disable-gpu --hide-scrollbars --window-size=1440,1800 --virtual-time-budget=15000 --screenshot=evidence/grafana.png 'http://127.0.0.1:3000/d/fraud-api/fraude-paysim-api?kiosk'
+          google-chrome --headless --no-sandbox --disable-gpu --hide-scrollbars --window-size=1440,1320 --virtual-time-budget=15000 --screenshot=evidence/grafana.png 'http://127.0.0.1:3000/d/fraud-api/fraude-paysim-api?from=now-2m&to=now&kiosk'
       - name: Preserve actual execution evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
