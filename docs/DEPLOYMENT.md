@@ -41,3 +41,10 @@ Desplegar por hook el SHA de una versión de serving que haya pasado CI. Comprob
 - https://render.com/docs/deploying-an-image
 - https://render.com/docs/blueprint-spec
 - https://render.com/docs/free
+
+
+## Preview verificado antes de fusionar
+
+Servicio creado en My Workspace, plan Free, Virginia, rama `feature/mle4-mlops`, auto deploy desactivado y readiness `/health`. URL: https://proyecto-mle-fraude.onrender.com. El hook ya se almacena como `RENDER_DEPLOY_HOOK`; su valor no se versiona.
+
+La variable `MLE4_PREVIEW_PUBLISH=true` habilita en CI una publicación y despliegue de la rama MLE IV después de la integración. Solo responde a push de esa rama y no a PR. Usa la misma imagen por SHA, el mismo hook y las mismas verificaciones que la ruta de main. Permite acreditar CI/CD sin fusionar la PR ni publicar la release. Deshabilitar la variable al formalizar la entrega en main.

@@ -64,3 +64,50 @@ jobs:
       - name: Stop containers
         if: always()
         run: docker compose down -v
+
+  publish-preview:
+    needs: integration
+    if: github.event_name == 'push' && github.ref == 'refs/heads/feature/mle4-mlops' && vars.MLE4_PREVIEW_PUBLISH == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    environment: preview
+    env:
+      SOURCE_SHA: ${{ github.sha }}
+      DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME || 'jorgesialer05' }}
+      DEPLOY_URL: ${{ vars.RENDER_SERVICE_URL }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
+      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
+        with:
+          username: ${{ env.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Publish verified preview image
+        id: image
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
+        with:
+          context: .
+          push: true
+          platforms: linux/amd64
+          tags: ${{ env.DOCKERHUB_USERNAME }}/proyecto-mle-fraude:sha-${{ env.SOURCE_SHA }}
+          build-args: |
+            GIT_SHA=${{ env.SOURCE_SHA }}
+            APP_VERSION=2.0.0-dev
+      - name: Record published image
+        env:
+          IMAGE_DIGEST: ${{ steps.image.outputs.digest }}
+        run: |
+          mkdir -p evidence
+          python3 -c "import os,json,pathlib; pathlib.Path('evidence/image.json').write_text(json.dumps({'digest':os.environ['IMAGE_DIGEST'],'git_sha':os.environ['SOURCE_SHA']},indent=2))"
+      - name: Deploy tested preview commit through secret hook
+        env:
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: python3 scripts/deploy_render.py --git-sha "$SOURCE_SHA" --url "$DEPLOY_URL"
+      - name: Verify public preview API
+        run: python3 scripts/smoke_api.py --url "$DEPLOY_URL" --git-sha "$SOURCE_SHA" --requests 40 --output evidence/deployed-api.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: preview-deployment-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: warn

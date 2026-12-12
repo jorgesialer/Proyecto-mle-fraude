@@ -145,7 +145,7 @@ Streamlit se conserva en `streamlit_app/app.py`. Instalando las dependencias his
 
 Las 22 pruebas de MLE III se conservan. Las siete pruebas de API cubren paridad de los 200 ejemplos ilustrativos, referencia de scores del entorno original, contrato/Swagger, ratio con saldo cero, errores, métricas y ausencia/corrupción del modelo. La muestra no representa la distribución poblacional y no se usa para estimar desempeño.
 
-`ci.yml` ejecuta pruebas, construye contenedores reales, valida Prometheus, genera tráfico y comprueba cada consulta del dashboard. Sus evidencias se guardan como artefactos de GitHub Actions. `deploy.yml` publica solo desde main, usa GitHub Secrets y comprueba que Render sirva el mismo commit. No crea releases ni mueve tags.
+`ci.yml` ejecuta pruebas, construye contenedores reales, valida Prometheus, genera tráfico y comprueba cada consulta del dashboard. Sus evidencias se guardan como artefactos de GitHub Actions. `deploy.yml` publica desde main, usa GitHub Secrets y comprueba que Render sirva el mismo commit. La rama MLE IV también dispone de una publicación preview, habilitada explícitamente con `MLE4_PREVIEW_PUBLISH=true`, únicamente después de pruebas e integración exitosas y nunca desde PR. No crea releases ni mueve tags.
 
 Consulta [estado de cumplimiento y evidencias](docs/MLE4_CHECKLIST.md), [configuración de despliegue](docs/DEPLOYMENT.md) y [borrador de release](docs/RELEASE_DRAFT.md). Una URL se incorpora como evidencia únicamente tras comprobarla.
 
@@ -471,3 +471,15 @@ El campo `objective_seconds` registra 418,31 segundos para Random Search. El cam
 ### Explicaciones de aciertos y errores
 
 ![TreeSHAP para TP, FP, FN y TN](evidencias/shap_local_cases.png)
+
+
+## Servicio público MLE IV
+
+Primera versión Docker desplegada y verificada: https://proyecto-mle-fraude.onrender.com.
+
+- [Swagger](https://proyecto-mle-fraude.onrender.com/docs)
+- [Health](https://proyecto-mle-fraude.onrender.com/health)
+- [Métricas](https://proyecto-mle-fraude.onrender.com/metrics)
+- [PR de MLE IV](https://github.com/jorgesialer/Proyecto-mle-fraude/pull/4)
+
+La primera validación pública completó 40 predicciones y comprobó el commit `eb71d65`, el hash original y el umbral. [Evidencia](evidencias/mle4/render-first-validation.json). La versión activa puede avanzar con commits posteriores de la rama de trabajo; consultar `/health.git_sha`. Render usa plan Free y health check HTTP `/health`.
