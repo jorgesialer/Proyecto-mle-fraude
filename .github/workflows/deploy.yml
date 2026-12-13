@@ -49,10 +49,12 @@ jobs:
           context: .
           push: true
           platforms: linux/amd64
-          tags: ${{ env.DOCKERHUB_USERNAME }}/proyecto-mle-fraude:sha-${{ env.SOURCE_SHA }}
+          tags: |
+            ${{ env.DOCKERHUB_USERNAME }}/proyecto-mle-fraude:sha-${{ env.SOURCE_SHA }}
+            ${{ env.DOCKERHUB_USERNAME }}/proyecto-mle-fraude:2.0.0
           build-args: |
             GIT_SHA=${{ env.SOURCE_SHA }}
-            APP_VERSION=2.0.0-dev
+            APP_VERSION=2.0.0
       - name: Trigger Render and verify exact deployed commit
         env:
           RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}

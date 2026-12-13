@@ -1,6 +1,6 @@
 # Fraude PaySim: serving y monitoreo MLOps
 
-Proyecto de clasificación supervisada de fraude financiero para MLE IV (DSRP), construido sobre el proyecto MLE III del mismo repositorio. La entrega histórica [1.0.0](https://github.com/jorgesialer/Proyecto-mle-fraude/releases/tag/1.0.0) se conserva. La versión de trabajo es `2.0.0-dev`; la numeración final sigue pendiente de confirmación docente.
+Proyecto de clasificación supervisada de fraude financiero para MLE IV (DSRP), construido sobre el proyecto MLE III del mismo repositorio. La entrega histórica [1.0.0](https://github.com/jorgesialer/Proyecto-mle-fraude/releases/tag/1.0.0) se conserva. La entrega de MLE IV se identifica como **2.0.0**, numeración confirmada por el autor para distinguirla de MLE III. El PDF no especifica el caso de reutilizar MLE III.
 
 El modelo analiza **transacciones después de su ejecución**, porque utiliza saldos finales. Su score permite ordenar y aplicar una decisión; **no es una probabilidad calibrada**. PaySim es una simulación y estos resultados no acreditan desempeño bancario real.
 
@@ -11,7 +11,7 @@ Requisitos: Python 3.12 y Git. No se necesitan dataset completo ni credenciales 
 ```powershell
 git clone https://github.com/jorgesialer/Proyecto-mle-fraude.git
 cd Proyecto-mle-fraude
-git switch feature/mle4-mlops
+git switch main
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-api.txt
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1
@@ -154,7 +154,7 @@ Consulta [estado de cumplimiento y evidencias](docs/MLE4_CHECKLIST.md), [configu
 | Versión | Alcance |
 | --- | --- |
 | 1.0.0 | Entrega histórica MLE III; tag conservado |
-| 2.0.0-dev | Serving y operación MLOps en la rama `feature/mle4-mlops`; numeración final pendiente |
+| 2.0.0 | Serving y operación MLOps en la rama `feature/mle4-mlops`; numeración elegida por el autor |
 
 La evolución reutiliza el modelo validado y separa inferencia, operación y evaluación supervisada. El contrato posterior a transacción y el carácter simulado del dataset limitan su uso. El despliegue educativo requiere verificar acceso público y monitoreo; el servicio gratuito puede suspenderse por inactividad. No se acredita disponibilidad continua ni desempeño de un sistema bancario real.
 
@@ -500,4 +500,4 @@ La [verificación pública](evidencias/mle4/ci-cd-95ecd17/deployment/deployed-ap
 
 ![Dashboard de Grafana verificado en la integración final](evidencias/mle4/ci-cd-95ecd17/integration/grafana.png)
 
-Esta captura proviene de contenedores reales en CI, con 200 predicciones y un rechazo 422 intencional. La disponibilidad mostrada describe el corto intervalo observado, no un SLA. La release permanece sin publicar y la PR requiere revisión; ver [checklist final](docs/MLE4_CHECKLIST.md).
+Esta captura proviene de contenedores reales en CI, con 200 predicciones y un rechazo 422 intencional. La disponibilidad mostrada describe el corto intervalo observado, no un SLA. El cierre de main y la release se documenta en el [checklist final](docs/MLE4_CHECKLIST.md).

@@ -1,6 +1,6 @@
-# Borrador de release MLE IV (sin publicar)
+# Notas de release 2.0.0 — MLE IV
 
-Numeración propuesta: **2.0.0**. Mantener pendiente de confirmación: el enunciado pide 1.0.0 y contempla 3.0.0 al reutilizar curso I, sin especificar reutilización de MLE III. No mover el tag 1.0.0.
+Numeración elegida y autorizada por el autor el 12/12/2026: **2.0.0**. El PDF el enunciado pide 1.0.0 y contempla 3.0.0 al reutilizar curso I, sin especificar reutilización de MLE III. No mover el tag 1.0.0.
 
 ## Cambio principal
 
@@ -17,11 +17,11 @@ Servir el modelo original de fraude PaySim con FastAPI, contrato validado, traza
 
 ## Condiciones previas a publicar
 
-- [ ] Confirmar numeración con el profesor.
+- [x] Autorizar la numeración 2.0.0 para esta entrega.
 - [x] CI/CD de la rama aprobada y evidencias revisadas (run 49035961008).
 - [x] Docker Hub publicado con digest y commit comprobados.
 - [x] URL Render, Swagger y health verificados con el modelo correcto.
 - [x] Evidencias de Prometheus y Grafana disponibles.
 - [ ] PR revisada y fusionada; seleccionar el commit definitivo de entrega.
 
-No publicar la release automáticamente. No alterar métricas de octubre ni declarar un despliegue antes de verificarlo.
+Publicar la release solo después de comprobar CI/CD y el servicio desde main. No alterar métricas de octubre ni declarar un despliegue antes de verificarlo.

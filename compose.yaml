@@ -5,7 +5,7 @@ services:
       context: .
       args:
         GIT_SHA: ${GIT_SHA:-local}
-        APP_VERSION: ${APP_VERSION:-2.0.0-dev}
+        APP_VERSION: ${APP_VERSION:-2.0.0}
     ports: ["127.0.0.1:8000:8000"]
     read_only: true
     tmpfs: [/tmp]

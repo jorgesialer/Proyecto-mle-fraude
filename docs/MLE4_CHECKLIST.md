@@ -36,7 +36,7 @@ Fecha del enunciado: 12 de diciembre de 2026. Implementación sobre `feature/mle
 | Streamlit | Conservado y comprobado | Carga y filtro temporal sin excepciones; cuatro indicadores |
 | Seguridad y reproducibilidad | Aplicadas | Secretos en GitHub; modelo por hash; lock runtime; imágenes base por digest; usuario sin privilegios |
 | Conclusiones e historial | Actualizados | README y borrador de release |
-| Numeración final | Pendiente de confirmación docente | Propuesta 2.0.0; enunciado no define reutilización de MLE III |
+| Numeración final | 2.0.0 elegida y autorizada por el autor | El enunciado no define reutilización de MLE III; se conserva 1.0.0 |
 | Fusión de PR y publicación de release | Pendientes de revisión | No se modificó main ni se publicó la nueva release |
 
 ## Ejecución acreditada
@@ -57,7 +57,7 @@ Imagen publicada: `jorgesialer05/proyecto-mle-fraude:sha-95ecd1733ae4fbdaf7c8edd
 - [x] Verificar Prometheus/Grafana mediante tráfico real y conservar captura.
 - [x] Mantener métricas históricas y release 1.0.0.
 - [x] Preparar PR y borrador de release sin publicar.
-- [ ] Confirmar la numeración definitiva.
+- [x] Autorizar 2.0.0 como numeración de esta entrega.
 - [ ] Revisar y fusionar la PR hacia main.
 - [ ] Publicar la release aprobada y entregar el enlace del commit definitivo al docente.
 

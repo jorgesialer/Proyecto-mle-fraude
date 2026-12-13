@@ -11,4 +11,4 @@ services:
     healthCheckPath: /health
     envVars:
       - key: APP_VERSION
-        value: 2.0.0-dev
+        value: 2.0.0

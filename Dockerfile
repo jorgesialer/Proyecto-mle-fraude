@@ -9,7 +9,7 @@ COPY src/__init__.py ./src/__init__.py
 COPY src/fraud/__init__.py src/fraud/schema.py src/fraud/modeling.py src/fraud/boosting.py src/fraud/decision.py ./src/fraud/
 COPY app/ ./app/
 ARG GIT_SHA=local
-ARG APP_VERSION=2.0.0-dev
+ARG APP_VERSION=2.0.0
 ENV GIT_SHA=$GIT_SHA APP_VERSION=$APP_VERSION
 LABEL org.opencontainers.image.source="https://github.com/jorgesialer/Proyecto-mle-fraude" org.opencontainers.image.revision=$GIT_SHA
 USER 10001:10001

@@ -37,7 +37,7 @@ def create_app(model_path=None, manifest_path=None):
         yield
         ready.set(0)
         application.state.service=None
-    application=FastAPI(title='Detección de fraude PaySim',version=os.getenv('APP_VERSION','2.0.0-dev'),
+    application=FastAPI(title='Detección de fraude PaySim',version=os.getenv('APP_VERSION','2.0.0'),
         description='Análisis posterior a transacción con saldos finales. El score no es una probabilidad calibrada.',
         lifespan=lifespan)
     application.state.registry=registry

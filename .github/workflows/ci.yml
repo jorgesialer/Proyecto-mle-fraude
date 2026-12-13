@@ -31,7 +31,7 @@ jobs:
     timeout-minutes: 20
     env:
       GIT_SHA: ${{ github.sha }}
-      APP_VERSION: 2.0.0-dev
+      APP_VERSION: 2.0.0
       GRAFANA_ANONYMOUS_ENABLED: "true"
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -92,7 +92,7 @@ jobs:
           tags: ${{ env.DOCKERHUB_USERNAME }}/proyecto-mle-fraude:sha-${{ env.SOURCE_SHA }}
           build-args: |
             GIT_SHA=${{ env.SOURCE_SHA }}
-            APP_VERSION=2.0.0-dev
+            APP_VERSION=2.0.0
       - name: Record published image
         env:
           IMAGE_DIGEST: ${{ steps.image.outputs.digest }}
