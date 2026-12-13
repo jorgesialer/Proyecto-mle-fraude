@@ -35,9 +35,9 @@ Fecha del enunciado: 12 de diciembre de 2026. Implementación sobre `feature/mle
 | MLflow y modelo Production | Recuperados y comprobados | fraud-paysim-posttransaction, versión 1 READY/Production |
 | Streamlit | Conservado y comprobado | Carga y filtro temporal sin excepciones; cuatro indicadores |
 | Seguridad y reproducibilidad | Aplicadas | Secretos en GitHub; modelo por hash; lock runtime; imágenes base por digest; usuario sin privilegios |
-| Conclusiones e historial | Actualizados | README y borrador de release |
+| Conclusiones e historial | Actualizados | README y notas de release |
 | Numeración final | 2.0.0 elegida y autorizada por el autor | El enunciado no define reutilización de MLE III; se conserva 1.0.0 |
-| Fusión de PR y publicación de release | Pendientes de revisión | No se modificó main ni se publicó la nueva release |
+| Cierre formal | Estado consultable en GitHub | PR #4 y release 2.0.0 registran la fusión, el commit y la fecha de publicación |
 
 ## Ejecución acreditada
 
@@ -56,9 +56,8 @@ Imagen publicada: `jorgesialer05/proyecto-mle-fraude:sha-95ecd1733ae4fbdaf7c8edd
 - [x] Desplegar automáticamente por hook y verificar API/Swagger/health/modelo/commit.
 - [x] Verificar Prometheus/Grafana mediante tráfico real y conservar captura.
 - [x] Mantener métricas históricas y release 1.0.0.
-- [x] Preparar PR y borrador de release sin publicar.
+- [x] Preparar PR y notas de release 2.0.0.
 - [x] Autorizar 2.0.0 como numeración de esta entrega.
-- [ ] Revisar y fusionar la PR hacia main.
-- [ ] Publicar la release aprobada y entregar el enlace del commit definitivo al docente.
+La fusión y la publicación se registran en [PR #4](https://github.com/jorgesialer/Proyecto-mle-fraude/pull/4) y [release 2.0.0](https://github.com/jorgesialer/Proyecto-mle-fraude/releases/tag/2.0.0). La entrega al docente la realiza el autor después de revisar el correo.
 
 No se envió correo ni mensaje al docente. El servicio usa plan Free: puede suspenderse por inactividad. Grafana/Prometheus corrieron en el runner temporal y se pueden reproducir localmente con Compose; no se presentan como servicios públicos permanentes. Las métricas operativas no sustituyen precision/recall con etiquetas confirmadas.

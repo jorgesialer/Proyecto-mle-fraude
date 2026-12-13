@@ -147,7 +147,7 @@ Las 22 pruebas de MLE III se conservan. Las siete pruebas de API cubren paridad 
 
 `ci.yml` ejecuta pruebas, construye contenedores reales, valida Prometheus, genera tráfico y comprueba cada consulta del dashboard. Sus evidencias se guardan como artefactos de GitHub Actions. `deploy.yml` publica desde main, usa GitHub Secrets y comprueba que Render sirva el mismo commit. La rama MLE IV también dispone de una publicación preview, habilitada explícitamente con `MLE4_PREVIEW_PUBLISH=true`, únicamente después de pruebas e integración exitosas y nunca desde PR. No crea releases ni mueve tags.
 
-Consulta [estado de cumplimiento y evidencias](docs/MLE4_CHECKLIST.md), [configuración de despliegue](docs/DEPLOYMENT.md) y [borrador de release](docs/RELEASE_DRAFT.md). Una URL se incorpora como evidencia únicamente tras comprobarla.
+Consulta [estado de cumplimiento y evidencias](docs/MLE4_CHECKLIST.md), [configuración de despliegue](docs/DEPLOYMENT.md) y [notas de release](docs/RELEASE_NOTES.md). Una URL se incorpora como evidencia únicamente tras comprobarla.
 
 ## Historial y conclusiones MLE IV
 
