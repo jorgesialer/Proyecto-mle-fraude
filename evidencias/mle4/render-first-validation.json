@@ -1,0 +1,20 @@
+{
+  "url": "https://proyecto-mle-fraude.onrender.com",
+  "health": {
+    "status": "ok",
+    "model_name": "fraud-paysim-posttransaction",
+    "model_version": "1",
+    "model_sha256": "a49273367981c61c25a9f488df85510072bd6bbf787e929b3dcc2255dbe0e3d8",
+    "threshold": 0.9741922616958618,
+    "app_version": "2.0.0-dev",
+    "git_sha": "eb71d65854be2fdf045d0f9d313c3218c0f96aa1"
+  },
+  "requests": 40,
+  "classifications": {
+    "fraud": 2,
+    "non_fraud": 38
+  },
+  "elapsed_seconds": 6.490297699987423,
+  "invalid_input_status": 422,
+  "verified": true
+}

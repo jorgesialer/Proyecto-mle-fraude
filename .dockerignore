@@ -1,0 +1,14 @@
+**
+!requirements-api.txt
+!src/
+!src/__init__.py
+!src/fraud/
+!src/fraud/__init__.py
+!src/fraud/schema.py
+!src/fraud/modeling.py
+!src/fraud/boosting.py
+!src/fraud/decision.py
+!app/
+!app/*.py
+!app/model.pkl
+!app/model-manifest.json

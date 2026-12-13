@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: proyecto-mle-fraude
+    runtime: docker
+    plan: free
+    region: virginia
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    autoDeployTrigger: 'off'
+    healthCheckPath: /health
+    envVars:
+      - key: APP_VERSION
+        value: 2.0.0

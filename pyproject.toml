@@ -1,7 +1,7 @@
 [project]
 name = "proyecto-mle-fraude"
-version = "1.0.0"
-description = "Detección de fraude y monitoreo temporal para MLE III"
+version = "2.0.0"
+description = "Detección de fraude y serving MLOps para MLE IV"
 requires-python = ">=3.12,<3.15"
 dependencies = [
   "pandas>=2.3,<4", "numpy>=2.3,<3", "pyarrow>=20,<26",

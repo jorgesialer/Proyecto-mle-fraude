@@ -1,0 +1,10 @@
+{
+  "workflow_run_id": 49035493658,
+  "workflow_url": "https://github.com/jorgesialer/Proyecto-mle-fraude/actions/runs/49035493658",
+  "source_commit": "8e61a24c5bf49af24829476749a3d27969e0b1a3",
+  "artifact_id": 16641934248,
+  "archive_sha256": "eca60ecbefa2710ec396eef75103e014d7f1cca1c1b5da9bced1a514b046d3f4",
+  "tests": "success",
+  "integration": "success",
+  "scope": "real Docker Compose on GitHub Actions; 200 HTTP predictions; 8 Prometheus queries; Grafana datasource and screenshot"
+}

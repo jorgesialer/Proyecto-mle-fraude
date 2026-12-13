@@ -1,0 +1,112 @@
+{
+  "verified": true,
+  "queries": {
+    "Solicitudes HTTP / segundo": [
+      {
+        "metric": {},
+        "value": [
+          1797115248.488,
+          "2.8202466666666672"
+        ]
+      }
+    ],
+    "Predicciones acumuladas": [
+      {
+        "metric": {},
+        "value": [
+          1797115248.489,
+          "200"
+        ]
+      }
+    ],
+    "Latencia inferencia p95": [
+      {
+        "metric": {},
+        "value": [
+          1797115248.489,
+          "0.00978191489361702"
+        ]
+      }
+    ],
+    "Errores HTTP / segundo": [
+      {
+        "metric": {
+          "status": "422"
+        },
+        "value": [
+          1797115248.49,
+          "0"
+        ]
+      }
+    ],
+    "Predicciones por clasificaci\u00f3n": [
+      {
+        "metric": {
+          "classification": "fraud"
+        },
+        "value": [
+          1797115248.491,
+          "2"
+        ]
+      },
+      {
+        "metric": {
+          "classification": "non_fraud"
+        },
+        "value": [
+          1797115248.491,
+          "198"
+        ]
+      }
+    ],
+    "Disponibilidad de scrape": [
+      {
+        "metric": {
+          "__name__": "up",
+          "instance": "api:8000",
+          "job": "fraud-api"
+        },
+        "value": [
+          1797115248.492,
+          "1"
+        ]
+      }
+    ],
+    "Modelo listo": [
+      {
+        "metric": {
+          "__name__": "fraud_model_ready",
+          "instance": "api:8000",
+          "job": "fraud-api"
+        },
+        "value": [
+          1797115248.492,
+          "1"
+        ]
+      }
+    ],
+    "Disponibilidad \u00faltimos 5 minutos": [
+      {
+        "metric": {
+          "instance": "api:8000",
+          "job": "fraud-api"
+        },
+        "value": [
+          1797115248.493,
+          "1"
+        ]
+      }
+    ]
+  },
+  "datasource": {
+    "details": {
+      "application": "Prometheus",
+      "features": {
+        "rulerApiEnabled": false
+      }
+    },
+    "message": "Successfully queried the Prometheus API.",
+    "status": "OK"
+  },
+  "ingestion_attempts": 6
+}

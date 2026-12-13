@@ -1,3 +1,169 @@
+# Fraude PaySim: serving y monitoreo MLOps
+
+Proyecto de clasificación supervisada de fraude financiero para MLE IV (DSRP), construido sobre el proyecto MLE III del mismo repositorio. La entrega histórica [1.0.0](https://github.com/jorgesialer/Proyecto-mle-fraude/releases/tag/1.0.0) se conserva. La entrega de MLE IV se identifica como **2.0.0**, numeración confirmada por el autor para distinguirla de MLE III. El PDF no especifica el caso de reutilizar MLE III.
+
+El modelo analiza **transacciones después de su ejecución**, porque utiliza saldos finales. Su score permite ordenar y aplicar una decisión; **no es una probabilidad calibrada**. PaySim es una simulación y estos resultados no acreditan desempeño bancario real.
+
+## Ejecución de FastAPI
+
+Requisitos: Python 3.12 y Git. No se necesitan dataset completo ni credenciales de DagsHub para servir el artefacto incluido.
+
+```powershell
+git clone https://github.com/jorgesialer/Proyecto-mle-fraude.git
+cd Proyecto-mle-fraude
+git switch main
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-api.txt
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1
+```
+
+En Linux, usar `python3.12 -m venv .venv` y `.venv/bin/python`. El lock utiliza `xgboost-cpu` en Linux y `xgboost` en Windows, ambos 3.4.1. Se comprueba la paridad en CI.
+
+Direcciones locales, disponibles mientras el proceso está activo:
+
+- API: http://127.0.0.1:8000/predict (POST).
+- Swagger: http://127.0.0.1:8000/docs.
+- Readiness: http://127.0.0.1:8000/health.
+- Métricas: http://127.0.0.1:8000/metrics.
+
+`/health` devuelve 503 si no se puede cargar o verificar el modelo. Devuelve el hash, la versión del registro, el umbral y el commit servido cuando está listo. No se descargan modelos ni se usan secretos en el arranque. El manifiesto fija la identidad del artefacto; una copia alterada se rechaza antes de deserializarla.
+
+```powershell
+$body = @{
+  type='TRANSFER'; amount=100.0; oldbalanceOrg=100.0; newbalanceOrig=0.0
+  nameDest='C123'; oldbalanceDest=0.0; newbalanceDest=100.0
+} | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/predict -ContentType application/json -Body $body
+```
+
+La respuesta contiene `score`, `is_fraud`, `threshold`, `model_name`, `model_version`, `model_sha256`, `prediction_moment=post_transaction` y `score_calibrated=false`.
+
+## Diccionario del contrato HTTP
+
+| Campo obligatorio | Tipo | Significado y validación |
+| --- | --- | --- |
+| `type` | string | CASH_IN, CASH_OUT, DEBIT, PAYMENT o TRANSFER; conservar guiones bajos |
+| `amount` | number | Monto de la transacción |
+| `oldbalanceOrg` | number | Saldo inicial del originador; grafía original del CSV |
+| `newbalanceOrig` | number | Saldo final del originador |
+| `nameDest` | string | Identificador C/M seguido de dígitos, máximo 64 caracteres; solo se usa el prefijo M |
+| `oldbalanceDest` | number | Saldo inicial del destinatario |
+| `newbalanceDest` | number | Saldo final del destinatario |
+
+Los números deben ser finitos, entre 0 y 10^15. No se convierten strings o booleanos en montos. Se rechazan campos adicionales y ratios no representables como float32. Para merchants, los ceros de los saldos pueden significar información no informada. El servicio no registra los identificadores ni los cuerpos de las transacciones.
+
+El cliente envía siete campos originales. El servidor llama exactamente a `src.fraud.schema.engineer_features` para obtener los 13 predictores históricos. El ratio monto/saldo conserva NaN cuando el denominador es cero y XGBoost lo maneja de forma nativa. No enviar `isFraud`, `isFlaggedFraud`, `step`, IDs de origen ni variables derivadas.
+
+## Arquitectura MLOps
+
+```mermaid
+flowchart LR
+  A[PaySim: 6.362.620 transacciones] --> B[Entrenamiento 1–250]
+  B --> C[Umbral 251–300]
+  C --> D[Test offline 301–400]
+  D --> E[MLflow / DagsHub: versión 1]
+  E --> F[Artefacto verificado en app/model.pkl]
+  F --> G[FastAPI + Pydantic + transformaciones originales]
+  G --> H[Score y clasificación]
+  G --> I[/metrics]
+  I --> J[Prometheus]
+  J --> K[Grafana]
+  D --> L[Referencia fija 301–400]
+  L --> M[Evidently / PSI / KS / ADWIN]
+  N[Replay 401–743 con etiquetas] --> M
+  M --> O[Reportes y Streamlit]
+```
+
+```mermaid
+flowchart LR
+  A[Push / Pull Request] --> B[GitHub Actions: pruebas]
+  B --> C[Docker Compose: API + Prometheus + Grafana]
+  C --> D[HTTP real + consultas de monitoreo]
+  D --> E[Artefactos de evidencia]
+  E --> F[main validada]
+  F --> G[Docker Hub: imagen por commit]
+  G --> H[Hook secreto Render: mismo commit]
+  H --> I[Health + Swagger + predicción verificados]
+```
+
+Render utiliza inicialmente un servicio Git/Docker: reconstruye el Dockerfile del commit probado. La imagen publicada en Docker Hub se identifica por commit y digest; no se afirma que el digest de la reconstrucción de Render sea el mismo. Ver [despliegue y secretos](docs/DEPLOYMENT.md).
+
+## Modelo conservado y trazabilidad
+
+- XGBoost: 90 árboles, profundidad 3; pipeline con `FeatureContract` y `BoostingEncoder`.
+- Umbral exacto: `0.9741922616958618`; fraude si `score >= threshold`.
+- Registro: `fraud-paysim-posttransaction`, versión 1, READY/Production, comprobado el 12/12/2026.
+- URI: `runs:/5cc382370d9f41eda4e300af13eb1ba1/model`.
+- [MLflow: modelo y evaluación](https://dagshub.com/jorgesialer/Proyecto-mle-riesgo.mlflow/#/experiments/3/runs/5cc382370d9f41eda4e300af13eb1ba1).
+- SHA-256 del `.pkl`: `a49273367981c61c25a9f488df85510072bd6bbf787e929b3dcc2255dbe0e3d8`.
+- Procedencia y versiones: `app/model-manifest.json`. Sus módulos `src.fraud.decision`, `src.fraud.modeling` y `src.fraud.boosting` se mantienen para poder cargarlo.
+
+No se reentrenó, recalibró ni volvió a optimizar el modelo para MLE IV. La recuperación remota coincide byte a byte con el `.pkl` de octubre. El repositorio de riesgo se consultó como referencia y no se modificó.
+
+## Docker y monitoreo operativo
+
+Con Docker Engine/Desktop y Compose v2:
+
+```powershell
+$env:GRAFANA_ADMIN_PASSWORD = Read-Host 'Contraseña local de Grafana'
+docker compose up -d --build --wait
+python scripts/smoke_api.py --requests 200 --delay 0.1 --output evidence/api.json
+python scripts/check_monitoring.py --output evidence/monitoring.json
+docker compose down
+```
+
+Grafana: http://127.0.0.1:3000, usuario `admin` y contraseña elegida; Prometheus: http://127.0.0.1:9090. Los puertos locales se enlazan a 127.0.0.1. Los volúmenes conservan las series y la configuración de Grafana; `docker compose down -v` elimina esos volúmenes locales.
+
+La imagen de API contiene únicamente el runtime, el modelo y sus módulos de inferencia. No incluye `.env`, CSV, notebooks, credenciales, MLflow local ni reportes. Ejecuta con usuario sin privilegios y un único worker; las métricas son de ese proceso. Compose monta la API en modo de solo lectura y aprovisiona Grafana automáticamente. Las imágenes base de Python, Prometheus y Grafana están fijadas por digest; las dependencias Python están fijadas también en sus versiones transitivas. `libgomp1` se obtiene de los repositorios Debian al construir.
+
+| Métrica | Interpretación |
+| --- | --- |
+| `fraud_api_requests_total` | Solicitudes por método, ruta normalizada y estado; incluye health, Swagger y scrapes |
+| `fraud_api_errors_total` | Respuestas 4xx/5xx; 422 es rechazo de entrada, no error predictivo |
+| `fraud_api_request_duration_seconds` | Latencia HTTP |
+| `fraud_predictions_total{classification=...}` | Predicciones completadas fraudulentas/no fraudulentas |
+| `fraud_inference_duration_seconds` | Ingeniería de features e inferencia, sin transporte HTTP |
+| `fraud_model_ready` | Artefacto cargado y verificado |
+| `up{job="fraud-api"}` | Disponibilidad observada por Prometheus al hacer scrape |
+
+El dashboard JSON contiene ocho paneles de volumen, latencia p95, errores, decisiones, disponibilidad y readiness. No expone precision/recall en vivo: requieren etiquetas reales asociadas a las predicciones. Una predicción de fraude es una alerta del modelo, no fraude confirmado.
+
+## Monitoreo del modelo
+
+Se conserva el replay 401–743 y la referencia fija de 50.000 transacciones de 301–400. No se modifica la separación 1–250 / 251–300 / 301–400 / 401–743 ni las métricas históricas. El anexo menciona 744 horas; el máximo observado en el dataset es 743.
+
+La [carpeta monitoring](monitoring/README.md) organiza Prometheus/Grafana y enlaza el monitoreo histórico. Evidently compara muestras de referencia y producción; PSI y KS/BH operan por ventana; ADWIN usa errores con etiquetas históricas. Drift de datos no demuestra degradación predictiva. El escenario de etiquetas alteradas sigue separado de las métricas observadas.
+
+Streamlit se conserva en `streamlit_app/app.py`. Instalando las dependencias históricas de `requirements.txt`, ejecutar `python -m streamlit run streamlit_app/app.py`. Los reportes HTML originales siguen disponibles en `reports/` y sus métricas en `reports/resultados.json`.
+
+## Validación, infraestructura y entrega
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-test.txt
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+Las 22 pruebas de MLE III se conservan. Las siete pruebas de API cubren paridad de los 200 ejemplos ilustrativos, referencia de scores del entorno original, contrato/Swagger, ratio con saldo cero, errores, métricas y ausencia/corrupción del modelo. La muestra no representa la distribución poblacional y no se usa para estimar desempeño.
+
+`ci.yml` ejecuta pruebas, construye contenedores reales, valida Prometheus, genera tráfico y comprueba cada consulta del dashboard. Sus evidencias se guardan como artefactos de GitHub Actions. `deploy.yml` publica desde main, usa GitHub Secrets y comprueba que Render sirva el mismo commit. La rama MLE IV también dispone de una publicación preview, habilitada explícitamente con `MLE4_PREVIEW_PUBLISH=true`, únicamente después de pruebas e integración exitosas y nunca desde PR. No crea releases ni mueve tags.
+
+Consulta [estado de cumplimiento y evidencias](docs/MLE4_CHECKLIST.md), [configuración de despliegue](docs/DEPLOYMENT.md) y [notas de release](docs/RELEASE_NOTES.md). Una URL se incorpora como evidencia únicamente tras comprobarla.
+
+## Historial y conclusiones MLE IV
+
+| Versión | Alcance |
+| --- | --- |
+| 1.0.0 | Entrega histórica MLE III; tag conservado |
+| 2.0.0 | Serving y operación MLOps en la rama `feature/mle4-mlops`; numeración elegida por el autor |
+
+La evolución reutiliza el modelo validado y separa inferencia, operación y evaluación supervisada. El contrato posterior a transacción y el carácter simulado del dataset limitan su uso. El despliegue educativo requiere verificar acceso público y monitoreo; el servicio gratuito puede suspenderse por inactividad. No se acredita disponibilidad continua ni desempeño de un sistema bancario real.
+
+---
+
+## Documentación histórica de MLE III
+
+El contenido siguiente conserva los resultados y la metodología de octubre. Las instrucciones de ubicación de Streamlit se actualizaron por el traslado necesario para evitar la colisión `App/`–`app/` en Windows.
+
 # Detección de fraude en transacciones con PaySim
 
 Aplicación de clasificación y monitoreo de fraude financiero con XGBoost, MLflow y Streamlit. Proyecto del curso Machine Learning Engineering III.
@@ -83,7 +249,7 @@ Las etiquetas ya están disponibles en el dataset, por eso se puede evaluar cada
 Proyecto-mle-fraude/
 ├── README.md           # Documentación y conclusiones
 ├── model-card.md       # Ficha técnica y limitaciones del modelo
-├── App/                # Aplicación de monitoreo
+├── streamlit_app/                # Aplicación de monitoreo
 ├── requirements.txt    # Dependencias
 ├── notebooks/          # Los cuatro notebooks solicitados
 ├── data/               # Muestra CSV y ubicación de datos locales
@@ -111,7 +277,7 @@ git clone https://github.com/jorgesialer/Proyecto-mle-fraude.git
 cd Proyecto-mle-fraude
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m streamlit run App/app.py
+.\.venv\Scripts\python.exe -m streamlit run streamlit_app/app.py
 ```
 
 Abre la dirección local que indica Streamlit. Selecciona un periodo y consulta las pestañas de desempeño, drift, explicaciones y reportes. El panel utiliza los resultados incluidos y funciona sin entrenamiento adicional ni credenciales. Para ejecutar el análisis completo, sigue la [guía de reproducción](#ejecuta-el-análisis-completo).
@@ -305,3 +471,33 @@ El campo `objective_seconds` registra 418,31 segundos para Random Search. El cam
 ### Explicaciones de aciertos y errores
 
 ![TreeSHAP para TP, FP, FN y TN](evidencias/shap_local_cases.png)
+
+
+## Servicio público MLE IV
+
+Primera versión Docker desplegada y verificada: https://proyecto-mle-fraude.onrender.com.
+
+- [Swagger](https://proyecto-mle-fraude.onrender.com/docs)
+- [Health](https://proyecto-mle-fraude.onrender.com/health)
+- [Métricas](https://proyecto-mle-fraude.onrender.com/metrics)
+- [PR de MLE IV](https://github.com/jorgesialer/Proyecto-mle-fraude/pull/4)
+
+La primera validación pública completó 40 predicciones y comprobó el commit `eb71d65`, el hash original y el umbral. [Evidencia](evidencias/mle4/render-first-validation.json). La versión activa puede avanzar con commits posteriores de la rama de trabajo; consultar `/health.git_sha`. Render usa plan Free y health check HTTP `/health`.
+
+
+### Evidencia de integración MLE IV
+
+![Grafana conectado al Prometheus de la integración real](evidencias/mle4/ci-integration-8e61a24/grafana.png)
+
+[Run de CI verificado](https://github.com/jorgesialer/Proyecto-mle-fraude/actions/runs/49035493658) y [consultas observadas](evidencias/mle4/ci-integration-8e61a24/monitoring.json). La captura corresponde al runner temporal y al tráfico de prueba indicado, no a monitoreo continuo de Render. El dashboard actual muestra el total acumulado de errores; la primera captura conserva el panel de tasa que existía en ese commit.
+
+
+### Publicación y despliegue automatizados comprobados
+
+La [ejecución completa 49035961008](https://github.com/jorgesialer/Proyecto-mle-fraude/actions/runs/49035961008) aprobó pruebas, integración, publicación de la imagen y despliegue por hook. [Docker Hub](https://hub.docker.com/r/jorgesialer05/proyecto-mle-fraude) contiene la etiqueta `sha-95ecd1733ae4fbdaf7c8edd451d8d1e9d8b6ee8c`, con digest `sha256:fc2d451c913f12f18b31c88503002af3f9693f8bbd43345a71972cbddfd0dd59`.
+
+La [verificación pública](evidencias/mle4/ci-cd-95ecd17/deployment/deployed-api.json) comprobó 40 predicciones, Swagger, health, modelo, umbral y commit. La [procedencia completa](evidencias/mle4/ci-cd-95ecd17/provenance.json) registra las comprobaciones y distingue el build de Docker Hub de la reconstrucción de Render.
+
+![Dashboard de Grafana verificado en la integración final](evidencias/mle4/ci-cd-95ecd17/integration/grafana.png)
+
+Esta captura proviene de contenedores reales en CI, con 200 predicciones y un rechazo 422 intencional. La disponibilidad mostrada describe el corto intervalo observado, no un SLA. El cierre de main y la release se documenta en el [checklist final](docs/MLE4_CHECKLIST.md).
